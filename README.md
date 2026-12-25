@@ -62,44 +62,124 @@ node tools/server.mjs
 
 ## 5. Thứ tự prompt và kết quả
 
-| # | Prompt | Kết quả |
-|---|---|---|
-| 1 | Gửi file đề bài, "tôi định làm 1 website bán mắt kính thương hiệu cao cấp". Khi được hỏi lại, chọn: cửa hàng đa thương hiệu, database Supabase | Tạo PRD.md, DESIGN.md, logo, cấu trúc database Supabase và khung báo cáo |
-| 2 | "SQLite và Supabase nhé" | Thêm cấu trúc SQLite cho bản chạy trên máy, cập nhật PRD.md |
-| 3 | "Đổi tên cửa hàng", chọn tên Glassico | Đổi tên từ "Kính Các" thành Glassico, vẽ lại logo, cập nhật các file |
-| 4 | "dùng gemini tạo logo cho đẹp đúng với phong cách của tôi đi", chọn phong cách tối giản hiện đại | Gemini tạo bản logo nét mảnh đầu tiên |
-| 5 | Gửi link một website và repo mẫu, "bạn tham khảo cách làm thôi" | Gemini tạo thêm 2 bản: chữ G đậm, rồi sửa thành gọng kính ghép từ G và O, tên hai màu |
-| 6 | "Dùng logo này" | Lưu ảnh gốc, vẽ lại logo thành SVG, cập nhật DESIGN.md; đổi SQLite sang chạy trong trình duyệt trong PRD.md |
-| 7 | "giờ cho tôi prompt tôi dùng claude in prompt lấy ảnh đi", sau đó yêu cầu thêm ảnh và lấy giá từ liensonoptic.vn | Viết prompt cho Claude in Chrome để lập danh sách và tải ảnh |
-| 8 | Gửi thư mục 40 ảnh kèm file CSV | Đưa ảnh vào dự án, tạo data/products.csv và dữ liệu cho SQLite, Supabase |
-| 9 | "Dựng trang luôn" | Dựng 4 trang, nối SQLite, viết sẵn phần Supabase, chạy thử trên cỡ máy tính và điện thoại |
-| 10 | "Nối Supabase" | Tạo bảng, phân quyền, nạp 40 sản phẩm lên Supabase; thử giỏ hàng, đặt hàng và quyền truy cập |
-| 11 | "xóa phần này đi", kèm ảnh chụp chân trang | Bỏ hai đoạn ghi chú ở chân cả 4 trang |
-| 12 | "phần trang chủ nhìn hơi chán bạn tham khảo các website mắt kính để làm nó đa dạng thông tin hơn, không có cảm giác AI" | Tham khảo Moscot, Cutler and Gross, Liên Sơn; làm lại đầu trang chủ, thêm danh mục hãng, tìm kính theo cỡ tròng, hướng dẫn màu tròng và cách lau kính |
-| 13 | "để map ở đây đi", kèm ảnh chụp chân trang | Chuyển Google Map và địa chỉ từ trang Về chúng tôi xuống chân cả 4 trang |
-| 14 | Gửi ảnh form đặt hàng và link trang thanh toán của Liên Sơn, "tham chiếu để làm lại" | Tách trang đặt hàng riêng, thêm email, tỉnh thành, phường xã, cách thanh toán và tóm tắt đơn; thêm cột tương ứng vào cả hai database |
-| 15 | Gửi ảnh chứng nhận đại lý và link trang giới thiệu của Mắt kính Shady, yêu cầu làm lại trang Về chúng tôi | Viết lại trang, thêm phần ba điều Glassico giữ và phiếu thông số riêng của Glassico. Không sửa tên trên chứng nhận thật vì đó là giấy tờ của công ty khác |
-| 16 | Gửi ảnh chứng nhận đã đổi tên thành Glassico, "làm lại khối về chúng tôi cho hay", tham chiếu trang giới thiệu của Shady | Thêm tầm nhìn, sứ mệnh, danh sách tám hãng trên kệ theo bố cục của Shady. Không dùng ảnh chứng nhận vì còn con dấu, chữ ký và logo của các công ty thật |
-| 17 | "bạn thêm 1 mục giấy chứng nhận trong khối về chúng tôi đi" | Thêm mục Giấy chứng nhận với giấy bảo hành mẫu do Glassico tự thiết kế, không dùng chứng nhận mang con dấu của công ty khác |
-| 18 | "oke 4 ảnh đi" | Đổi mục Giấy chứng nhận thành 4 giấy do Glassico tự cấp: bảo hành, cam kết đổi mẫu, thẻ chỉnh gọng, phiếu thông số |
-| 19 | Gửi 4 ảnh kính Tom Ford, Gucci, "thay bằng hình kính đi" | Đặt 4 ảnh kính lên đầu 4 ô trong mục Giấy chứng nhận, ảnh lưu ở assets/images/about |
-| 20 | "xóa hết chữ luôn chỉ ảnh kính thôi" | Bỏ chữ trong 4 ô, chỉ giữ ảnh kính trong khung viền màu |
-| 21 | Gửi ảnh dải bản quyền và link trang about của web mẫu, "làm 1 cái tương tự đi" | Thêm dải bản quyền dưới chân cả 5 trang, ghi đúng database đang dùng (SQLite hoặc Supabase) |
-| 22 | Gửi ảnh chân trang của Shady, "thêm thông tin giống vậy ở cuối trang đi" | Thêm hotline (số mẫu), email, cách thanh toán và dải xanh "Giờ mở cửa" vào chân cả 5 trang. Không dùng huy hiệu "Đã thông báo Bộ Công Thương" vì Glassico là cửa hàng hư cấu |
-| 23 | Gửi ảnh logo và link portfolio, "tôi muốn khi kéo có motion, còn logo thì làm hiệu ứng giống" | Thêm js/motion.js: các khối hiện dần khi cuộn. Logo có tia sáng lóe trên tròng chữ O và vệt sáng lướt qua chữ mỗi 8 giây, tắt khi máy bật giảm chuyển động |
-| 24 | Gửi ảnh thẻ sản phẩm có nhãn -20%, "mỗi sản phẩm đều có -20%, khi đưa chuột vào thì nó hiện nút động thêm vào giỏ" | Thẻ sản phẩm có nhãn giảm giá đỏ, tính từ giá niêm yết và giá bán có sẵn trong dữ liệu. Rê chuột vào thẻ thì nút "Thêm vào giỏ" trượt lên, bấm là thêm ngay. Trên điện thoại nút luôn hiện dạng tròn |
-| 25 | "bỏ hiệu ứng ngôi sao hiện lên trong logo" | Bỏ ngôi sao lóe trên chữ O, logo chỉ còn vệt sáng lướt qua chữ |
-| 26 | Nhờ gợi ý hiệu ứng logo, chọn "kiểu 2 + kiểu 1" | Đưa logo vào trang dạng SVG. Cầu kính màu cam tự vẽ từ G sang O ở trang đầu tiên khách mở; rê chuột vào logo thì tròng O ngả màu khói và có vệt sáng lóe qua như mặt kính. Bỏ vệt sáng chạy lặp |
-| 27 | "khỏi cần rê chuột cũng lóe đi với chưa thấy 2. Vẽ cầu kính khi mở trang" | Mỗi lần mở trang, chữ G và tròng O trượt vào rồi cầu kính cam nối lại. Tròng O tự ngả khói và lóe sáng mỗi 6 giây, không cần rê chuột |
-| 28 | "tôi muốn có hiệu ứng động khi rê vào bất cứ dòng chữ nào có chứa link" | Mọi dòng chữ có link (menu, chân trang, đường dẫn, tên hãng, tên mẫu, màu tròng…) có gạch chân chạy từ trái sang khi rê chuột, rút về bên phải khi bỏ chuột |
-| 29 | Gửi ảnh đầu trang Về chúng tôi và ảnh mẫu hàng số đo, "phần ảnh này bạn thêm ngang cầu càng dô đi" | Thêm dưới ảnh Burberry BE2458 một hàng 3 hình vẽ số đo: ngang 52 mm, cầu 17 mm, càng 140 mm, đúng số trong dữ liệu |
-| 30 | Gửi link giỏ hàng Liên Sơn, "làm khối giỏ hàng cho giống đi, thêm hiệu ứng động khi rê chuột vào cho tất cả khối" | Làm lại giỏ hàng: tiêu đề giữa, khung xám chứa từng sản phẩm (giá gốc gạch ngang, thành tiền, nút thùng rác), ô ghi chú, chính sách đổi và bảo hành của Glassico, khung "Thông tin đơn hàng" bên phải, mục "Có thể bạn sẽ thích". Ghi chú được lưu vào cột `note` của bảng `orders` ở cả SQLite và Supabase (đã chạy lệnh cập nhật hàm `place_order` trên Supabase). Các khối nhích lên và đổ bóng khi rê chuột, ảnh phóng to chậm |
-| 31 | Ảnh chụp dòng "Thanh toán" ở chân trang, "xóa này đi" | Bỏ dòng Thanh toán (Tiền mặt khi nhận hàng, Chuyển khoản) khỏi chân trang của cả 5 trang |
-| 32 | Ảnh dải cam kết (giao hàng, đo mắt, bảo hành, miễn phí trọn đời), "thêm vào trang chủ bỏ mục đo mắt miễn phí" | Thêm dải 3 cam kết dưới phần đầu trang chủ: Giao hàng toàn quốc, Bảo hành 12 tháng, Miễn phí trọn đời, biểu tượng tự vẽ màu cam, nổi lên khi rê chuột. Không có mục đo mắt |
-| 33 | Ảnh tiêu đề đầu trang chủ, "sửa thành: Mắt kính chính hãng TP. HCM" | Đổi tiêu đề lớn đầu trang chủ thành "Mắt kính chính hãng TP. HCM" |
-| 34 | Ảnh dòng "Glassico là thương hiệu hư cấu...", "xóa" | Bỏ dòng ghi chú thương hiệu hư cấu ở phần giới thiệu trang Về chúng tôi |
-| 35 | Ảnh chữ "(số mẫu)", "xóa" | Bỏ chữ "(số mẫu)" sau số hotline ở chân trang cả 5 trang |
-| 36 | Gửi link trang liên hệ của Kính Hải Triều, "tham chiếu trang này tạo thêm 1 khối liên hệ" | Thêm khối liên hệ cuối trang Về chúng tôi (`about.html#lien-he`): 3 thẻ Hotline, Email, Cửa hàng có nút Gọi ngay, Gửi email, Chỉ đường; form "Gửi lời nhắn" (họ tên, số điện thoại, chủ đề, lời nhắn) lưu vào bảng `messages` mới ở cả SQLite và Supabase. Thêm link "Liên hệ" ở chân cả 5 trang. Không chép chữ hay ảnh của trang mẫu |
-| 37 | Ảnh menu đầu trang, "khối liên hệ đâu" | Thêm mục "Liên hệ" vào menu đầu trang của cả 5 trang, dẫn tới khối liên hệ ở trang Về chúng tôi |
-| 38 | "cho nó nằm riêng" | Tách khối liên hệ ra trang riêng `lien-he.html` (có đường dẫn Trang chủ / Liên hệ), menu đầu trang và chân trang của cả 6 trang trỏ tới trang này; trang Về chúng tôi bỏ khối liên hệ |
-| 39 | "sửa chữ chủ đề thành dịch vụ" | Đổi nhãn ô "Chủ đề" trong form liên hệ thành "Dịch vụ" |
+### Prompt 1:
+
+Tôi muốn dùng Claude code để tạo website mắt kính thương hiệu cao cấp
+
+Trang: Về Chúng Tôi, Liên hệ, Giỏ hàng
+
+Hãy tạo cho tôi các file .MD để tôi dùng cho Claude Code
+
+Tên website: Glassico
+
+Ngôn ngữ lập trình: HTML, CSS, JavaScript thuần, không có backend.
+
+Cho tôi prompt để dùng Claude in Chrome lấy ảnh sản phẩm, tầm 40 mẫu, lấy giá tương ứng luôn.
+
+Tôi tải ảnh xong rồi, để trong thư mục 40 mẫu.
+
+Database: SQLite và Supabase
+
+Background: tông màu **xanh rêu và hổ phách** trên nền sáng, màu website dựa vào logo trong folder Images
+
+Có google map địa chỉ công ty cuối trang
+
+**Kết quả:** Có PRD.md, DESIGN.md, bảng màu theo logo và 40 mẫu kính của 8 hãng kèm giá. Ảnh lấy từ Liên Sơn Optical, có ghi nguồn.
+
+---
+
+### Prompt 2:
+
+Hãy đọc các file .md trong folder. tạo project dựa trên các file .md
+
+**Kết quả:** Có 4 trang đầu tiên, đọc sản phẩm từ SQLite.
+
+---
+
+### Prompt 3:
+
+<img src="assets/images/cac-buoc/dat-hang.jpg" alt="Trang đặt hàng" width="560">
+
+Trang chủ nhìn hơi chán, làm cho đa dạng thông tin hơn, không có cảm giác AI.
+
+Để map ở chân trang đi.
+
+Làm lại form đặt hàng cho đủ thông tin giao hàng.
+
+**Kết quả:** Trang chủ có thêm nội dung, map ở chân trang, có trang đặt hàng riêng.
+
+---
+
+### Prompt 4:
+
+Tôi muốn khi kéo trang có motion, logo cũng có hiệu ứng.
+
+Bỏ hiệu ứng ngôi sao trong logo. Khi mở trang thì vẽ cầu kính, tròng kính tự lóe, khỏi cần rê chuột.
+
+Rê vào dòng chữ nào có link cũng có hiệu ứng.
+
+**Kết quả:** Các khối hiện dần khi cuộn, logo và link có hiệu ứng.
+
+---
+
+### Prompt 5:
+
+<img src="assets/images/cac-buoc/san-pham.jpg" alt="Danh sách sản phẩm" width="560">
+
+Mỗi sản phẩm đều có nhãn -20%, khi đưa chuột vào thì hiện nút động thêm vào giỏ.
+
+**Kết quả:** Có nhãn giảm giá và nút thêm nhanh vào giỏ.
+
+---
+
+### Prompt 6:
+
+<img src="assets/images/cac-buoc/ve-chung-toi.jpg" alt="Trang Về chúng tôi" width="560">
+
+Phần ảnh này thêm số đo ngang, cầu, càng vô đi.
+
+**Kết quả:** Ảnh Burberry BE2458 có 3 số đo: ngang 52, cầu 17, càng 140 mm.
+
+---
+
+### Prompt 7:
+
+<img src="assets/images/cac-buoc/gio-hang.jpg" alt="Giỏ hàng" width="560">
+
+Làm lại khối giỏ hàng, bố cục tham khảo trang Liên Sơn. Thêm hiệu ứng động khi rê chuột vào cho tất cả khối.
+
+**Kết quả:** Giỏ hàng mới có tiền tiết kiệm, ghi chú và gợi ý mẫu khác.
+
+---
+
+### Prompt 8:
+
+Xóa dòng Thanh toán ở chân trang.
+
+Thêm dải cam kết vào trang chủ, bỏ mục đo mắt miễn phí.
+
+**Kết quả:** Có 3 cam kết: giao hàng toàn quốc, bảo hành 12 tháng, miễn phí trọn đời.
+
+---
+
+### Prompt 9:
+
+<img src="assets/images/cac-buoc/trang-chu.jpg" alt="Đầu trang chủ" width="560">
+
+Sửa thành: Mắt kính chính hãng TP. HCM.
+
+**Kết quả:** Trang chủ có tiêu đề mới.
+
+---
+
+### Prompt 10:
+
+<img src="assets/images/cac-buoc/lien-he.jpg" alt="Trang Liên hệ" width="560">
+
+Tạo thêm khối liên hệ, bố cục tham khảo trang Kính Hải Triều.
+
+Cho nó nằm riêng một trang, có trên menu.
+
+Sửa chữ “Chủ đề” thành “Dịch vụ”.
+
+**Kết quả:** Có trang Liên hệ riêng, lời nhắn lưu vào bảng messages.
