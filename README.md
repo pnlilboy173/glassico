@@ -2,7 +2,8 @@
 
 ![Logo Glassico](assets/logo.svg)
 
-> Đang thực hiện. Báo cáo được cập nhật sau mỗi bước.
+- Website: https://pnlilboy173.github.io/do-an/
+- GitHub: https://github.com/pnlilboy173/do-an
 
 ## 1. Mô tả dự án
 

@@ -38,8 +38,8 @@ Logo tạo bằng Gemini, sau đó vẽ lại thành SVG để nét ở mọi k�
 
 - Đầu trang chủ: một chiếc kính thật phóng lớn, có vạch đo bề ngang tròng và cầu kính đúng tỉ lệ ảnh.
 - Thứ tự trang chủ: ảnh lớn, danh mục 8 hãng, tìm kính theo cỡ tròng, tất cả sản phẩm, chọn màu tròng, cách lau kính. Mỗi phần có bố cục riêng, chỉ phần tìm theo cỡ dùng nền xanh.
-- Rộng tối đa 1200px, khoảng cách theo bội số của 8px.
-- Lưới sản phẩm: 3 cột trên máy tính, 2 cột trên máy tính bảng và điện thoại.
+- Khung nội dung nở theo màn hình, tối đa 1560px (1880px trên màn 2K trở lên), khoảng cách theo bội số của 8px.
+- Lưới sản phẩm: 4 cột từ 1280px, 3 cột trên máy tính nhỏ hơn, 2 cột trên máy tính bảng và điện thoại.
 - Trang chi tiết: ảnh bên trái, thông tin và nút mua bên phải; xếp dọc trên điện thoại.
 - Số đo gọng (tròng – cầu – càng, ví dụ 50-22-150) luôn hiển thị vì khách cần để chọn đúng cỡ.
 

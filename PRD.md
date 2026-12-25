@@ -57,12 +57,12 @@ HTML, CSS, JavaScript thuần, thư viện `supabase-js` và `sql.js`. Deploy l�
 ## 6. Tiêu chí hoàn thành
 
 - [x] Ít nhất 3 trang, liên kết hai chiều qua menu (3 điểm)
-- [ ] Sản phẩm được đọc từ Supabase khi online (đã thử trên máy, chờ thử bản online), từ SQLite khi chạy trên máy (3 điểm)
+- [x] Sản phẩm được đọc từ Supabase khi online, từ SQLite khi chạy trên máy (3 điểm)
 - [x] Thêm, sửa, xóa giỏ hàng lưu vào database, tải lại trang vẫn còn (2 điểm)
 - [x] Google Map hiển thị ở chân mọi trang (0,5 điểm)
 - [x] Có PRD.md, DESIGN.md, README.md (0,5 điểm)
-- [ ] GitHub ở chế độ Public (0,5 điểm)
-- [ ] Website chạy trên GitHub Pages (0,5 điểm)
+- [x] GitHub ở chế độ Public (0,5 điểm)
+- [x] Website chạy trên GitHub Pages (0,5 điểm)
 - [x] Logo Glassico dùng thống nhất ở mọi trang
 - [x] Ảnh sản phẩm là ảnh thật, đúng mẫu, có ghi nguồn
-- [ ] README có đủ 5 phần nội dung báo cáo
+- [x] README có đủ 5 phần nội dung báo cáo
