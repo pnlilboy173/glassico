@@ -2,8 +2,8 @@
 
 ![Logo Glassico](assets/logo.svg)
 
-- Website: https://pnlilboy173.github.io/do-an/
-- GitHub: https://github.com/pnlilboy173/do-an
+- Website: https://pnlilboy173.github.io/glassico/
+- GitHub: https://github.com/pnlilboy173/glassico
 
 ## 1. Mô tả dự án
 
