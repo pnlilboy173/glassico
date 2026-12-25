@@ -1,0 +1,9 @@
+# Mật khẩu, khóa bí mật
+.env
+.env.*
+
+# Cấu hình riêng của máy
+.claude/
+
+# Ban sao de tai len GitHub
+publish/

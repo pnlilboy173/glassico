@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt hàng | Glassico</title>
+  <meta name="description" content="Nhập thông tin giao hàng, chọn cách thanh toán và đặt kính tại Glassico.">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:wght@600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Tới nội dung chính</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Glassico, về trang chủ">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 60 1888 312" width="1888" height="312" aria-hidden="true" focusable="false">
+            <path class="logo-bridge" fill="#E39A3B" d="M116 194H310V237H116Z"/>
+          <path class="logo-g" fill="#234A3B" d="M216.4 130.8A131 131 0 1 0 245.3 194H201.5A88 88 0 1 1 183.4 158.4Z"/>
+          <circle class="logo-o" cx="426" cy="215" r="109.5" fill="none" stroke="#234A3B" stroke-width="43"/>
+          <clipPath id="logo-lens"><circle cx="426" cy="215" r="88"/></clipPath>
+          <g class="logo-o" clip-path="url(#logo-lens)">
+            <circle class="logo-tint" cx="426" cy="215" r="88" fill="#234A3B"/>
+            <path class="logo-glare" fill="#fff" d="M440 110H478L424 320H386Z"/>
+          </g>
+            <g fill="#234A3B">
+            <path d="M804.5 89.5A87 87 0 1 0 811 205.3V140H741V171H777V187.7A50 50 0 1 1 778.4 115.6Z"/>
+            <path d="M844 67H880V202H959V235H844Z"/>
+            <path fill-rule="evenodd" d="M970 235L1036 67H1074L1141 235H1102L1088 198H1021L1007 235ZM1055 111L1033 167H1077Z"/>
+          </g>
+          <g fill="none" stroke="#234A3B" stroke-width="36">
+            <path d="M1265 101C1250 88 1236 82 1218 82C1192 82 1176 94 1176 112C1176 134 1196 140 1219 147C1246 155 1264 163 1264 186C1264 208 1246 220 1219 220C1197 220 1178 213 1163 198"/>
+            <path transform="translate(147)" d="M1265 101C1250 88 1236 82 1218 82C1192 82 1176 94 1176 112C1176 134 1196 140 1219 147C1246 155 1264 163 1264 186C1264 208 1246 220 1219 220C1197 220 1178 213 1163 198"/>
+          </g>
+            <path fill="#E39A3B" d="M1459 67H1494V235H1459Z"/>
+          <g fill="none" stroke="#E39A3B" stroke-width="37">
+            <path d="M1658.4 102.6A68.5 68.5 0 1 0 1658.4 199.4"/>
+            <circle cx="1777" cy="151" r="68.5"/>
+          </g>
+            <g fill="none" stroke="#6B8577" stroke-width="9" stroke-miterlimit="2">
+            <path d="M675 294V361H719"/>
+            <path d="M751 294V335C751 352 761 362 777 362C793 362 803 352 803 335V294"/>
+            <path d="M840 294L894 365M893 294L839 365"/>
+            <path d="M931 294V335C931 352 941 362 957 362C973 362 983 352 983 335V294"/>
+            <path d="M1026 365V298H1050C1066 298 1075 306 1075 319C1075 332 1066 340 1050 340H1026M1055 340L1074 365"/>
+            <path d="M1105 294L1134 340L1163 294M1134 338V365"/>
+            <path d="M1292 298H1247V361H1293M1247 329H1286"/>
+            <path d="M1322 294L1351 340L1380 294M1351 338V365"/>
+            <path d="M1464 298H1419V361H1465M1419 329H1458"/>
+            <path d="M1494 294L1518 360L1542 294L1566 360L1589 294"/>
+            <path d="M1672 298H1627V361H1673M1627 329H1666"/>
+            <path d="M1703 365L1734 298L1765 365M1714 346H1754"/>
+            <path d="M1809 365V298H1833C1849 298 1858 306 1858 319C1858 332 1849 340 1833 340H1809M1838 340L1857 365"/>
+          </g>
+        </svg>
+      </a>
+      <nav aria-label="Menu chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#san-pham">Sản phẩm</a>
+        <a href="about.html">Về chúng tôi</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a href="cart.html" aria-current="true">Giỏ hàng (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page">
+      <p id="loading" class="muted">Đang tải đơn hàng…</p>
+
+      <div id="cart-empty" class="notice" hidden>
+        <p><strong>Giỏ hàng đang trống.</strong> Chọn một mẫu kính trước khi đặt hàng.</p>
+        <a class="button" href="index.html#san-pham">Xem các mẫu kính</a>
+      </div>
+
+      <div id="order-done" class="notice" hidden>
+        <h1 tabindex="-1">Đã nhận đơn #<span id="order-id"></span></h1>
+        <dl class="specs">
+          <dt>Người nhận</dt><dd id="done-name"></dd>
+          <dt>Giao tới</dt><dd id="done-address"></dd>
+          <dt>Thanh toán</dt><dd id="done-payment"></dd>
+          <dt>Tổng cộng</dt><dd id="done-total"></dd>
+        </dl>
+        <p class="muted">Đây là đồ án học tập, đơn được lưu vào database nhưng không giao hàng thật.</p>
+        <a class="button" href="index.html#san-pham">Tiếp tục xem kính</a>
+      </div>
+
+      <div id="checkout" class="checkout" hidden>
+        <form id="order-form">
+          <h1>Đặt hàng</h1>
+          <fieldset>
+            <legend>Thông tin giao hàng</legend>
+            <label class="full">Họ và tên
+              <input name="name" autocomplete="name" required minlength="2" maxlength="100">
+            </label>
+            <label>Số điện thoại
+              <input name="phone" type="tel" autocomplete="tel-national" required pattern="0[0-9]{9}" title="10 chữ số, bắt đầu bằng 0">
+            </label>
+            <label>Email (không bắt buộc)
+              <input name="email" type="email" autocomplete="email" maxlength="200">
+            </label>
+            <label class="full">Số nhà, tên đường
+              <input name="street" autocomplete="street-address" required minlength="3" maxlength="150">
+            </label>
+            <label>Tỉnh / thành phố
+              <select name="province" autocomplete="address-level1" required>
+                <option value="">Chọn tỉnh / thành phố</option>
+                <optgroup label="Thành phố"><option>TP. Hồ Chí Minh</option><option>Hà Nội</option><option>Đà Nẵng</option><option>Hải Phòng</option><option>Cần Thơ</option><option>Huế</option></optgroup>
+                <optgroup label="Tỉnh"><option>An Giang</option><option>Bắc Ninh</option><option>Cà Mau</option><option>Cao Bằng</option><option>Đắk Lắk</option><option>Điện Biên</option><option>Đồng Nai</option><option>Đồng Tháp</option><option>Gia Lai</option><option>Hà Tĩnh</option><option>Hưng Yên</option><option>Khánh Hòa</option><option>Lai Châu</option><option>Lạng Sơn</option><option>Lào Cai</option><option>Lâm Đồng</option><option>Nghệ An</option><option>Ninh Bình</option><option>Phú Thọ</option><option>Quảng Ngãi</option><option>Quảng Ninh</option><option>Quảng Trị</option><option>Sơn La</option><option>Tây Ninh</option><option>Thái Nguyên</option><option>Thanh Hóa</option><option>Tuyên Quang</option><option>Vĩnh Long</option></optgroup>
+              </select>
+            </label>
+            <label>Phường / xã
+              <input name="ward" autocomplete="address-level2" required minlength="2" maxlength="80">
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Thanh toán</legend>
+            <label class="choice full"><input type="radio" name="payment" value="cod" checked> <span>Trả tiền khi nhận hàng (COD)</span></label>
+            <label class="choice full"><input type="radio" name="payment" value="bank"> <span>Chuyển khoản ngân hàng <small>Cửa hàng gọi xác nhận đơn rồi mới gửi số tài khoản.</small></span></label>
+          </fieldset>
+          <label class="note-field">Ghi chú đơn hàng (không bắt buộc)
+            <textarea name="note" rows="3" maxlength="500"></textarea>
+          </label>
+          <p class="muted small">Website đồ án, bạn nên nhập thông tin giả định.</p>
+          <p id="order-error" class="error" role="alert"></p>
+          <div class="checkout-actions">
+            <a href="cart.html">Quay lại giỏ hàng</a>
+            <button class="button" type="submit">Hoàn tất đơn hàng</button>
+          </div>
+        </form>
+
+        <section class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Đơn của bạn</h2>
+          <ul id="summary-items"></ul>
+          <dl class="totals">
+            <dt>Tạm tính</dt><dd id="subtotal"></dd>
+            <dt>Phí vận chuyển</dt><dd>Miễn phí</dd>
+            <dt class="grand">Tổng cộng</dt><dd class="grand" id="total"></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <img class="footer-logo" src="assets/logo.svg" alt="Glassico" width="1888" height="312" loading="lazy">
+        <p>Khu vực chợ Bến Thành, Quận 1, TP. Hồ Chí Minh</p>
+        <dl class="contact">
+          <dt>Hotline</dt><dd>0900 000 000</dd>
+          <dt>Email</dt><dd>lienhe@glassico.example</dd>
+        </dl>
+      </div>
+      <nav aria-label="Menu chân trang">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#san-pham">Sản phẩm</a>
+        <a href="about.html">Về chúng tôi</a>
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="lien-he.html">Liên hệ</a>
+      </nav>
+      <iframe title="Bản đồ khu vực chợ Bến Thành" src="https://www.google.com/maps?q=Ch%E1%BB%A3%20B%E1%BA%BFn%20Th%C3%A0nh%2C%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh&z=16&hl=vi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <p class="hours"><span class="wrap">Giờ mở cửa: 9:00 – 21:00 <span aria-hidden="true">|</span> Thứ Hai – Chủ nhật</span></p>
+    <div class="legal">
+      <div class="wrap">
+        <p>© 2026 Glassico. Tất cả quyền được bảo lưu.</p>
+        <p>Đồ án cuối khóa · <span id="db-name">Chạy trên trình duyệt với SQLite WebAssembly và Supabase</span></p>
+      </div>
+    </div>
+  </footer>
+  <noscript><p class="wrap notice">Website cần JavaScript để đọc sản phẩm từ database. Hãy bật JavaScript rồi tải lại trang.</p></noscript>
+  <script type="module" src="js/motion.js"></script>
+  <script type="module" src="js/checkout.js"></script>
+</body>
+</html>
